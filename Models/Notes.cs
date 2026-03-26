@@ -9,6 +9,7 @@
         public string Title { get; set; }
 
         public string EncryptedContent { get; set; }
+        public string DecryptedContent { get; set; }
 
         public DateTime CreatedAt { get; set; }
 

@@ -1,10 +1,81 @@
-﻿@page
-@model IndexModel
-@{
-    ViewData["Title"] = "Home page";
-}
+﻿@* @page
+@model CipherNotes.Pages.IndexModel
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CipherNotes</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f7fa;
+        }
+
+        .welcome-box {
+            margin-top: 100px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand">🔐 CipherNotes</span>
+
+            @if (Model.Username != null)
+            {
+                <span class="text-white">Welcome, @Model.Username 👋</span>
+            }
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container text-center welcome-box">
+
+        @if (Model.Username != null)
+        {
+            <h2 class="mb-3">Your Secure Notes</h2>
+
+            <a href="/Notes" class="btn btn-primary m-2"> View Notes</a>
+            <a href="/AddNote" class="btn btn-success m-2"> Add Note</a>
+            <a href="/Logout" class="btn btn-danger m-2">Logout</a>
+        }
+        else
+        {
+            <h2 class="mb-3">Welcome to CipherNotes 🔐</h2>
+            <p class="text-muted">Securely store your notes with encryption</p>
+
+            <a href="/Login" class="btn btn-primary m-2">Login</a>
+            <a href="/Register" class="btn btn-success m-2">Register</a>
+        }
+
+    </div>
+
+</body>
+</html> *@
+
+@page
+@model CipherNotes.Pages.IndexModel
+
+<div class="container text-center mt-5">
+    <h2>🔐 CipherNotes</h2>
+
+    @if (!string.IsNullOrEmpty(Model.Username))
+    {
+        <p>Welcome, <strong>@Model.Username</strong> </p>
+        <a href="/view-notes" class="btn btn-primary m-2">View Notes</a>
+        <a href="/AddNote" class="btn btn-success m-2">Add Note</a>       
+        <a href="/Logout" class="btn btn-danger m-2">Logout</a>
+    }
+    else
+    {
+        <p>Securely store your notes with encryption</p>
+        <a href="/Login" class="btn btn-primary m-2">Login</a>
+        <a href="/Register" class="btn btn-success m-2">Register</a>
+    }
 </div>

@@ -1,3 +1,18 @@
+//using Microsoft.AspNetCore.Mvc;
+//using Microsoft.AspNetCore.Mvc.RazorPages;
+
+//namespace CipherNotes.Pages
+//{
+//    public class IndexModel : PageModel
+//    {
+//        public string Username { get; set; }
+
+//        public void OnGet()
+//        {
+//            Username = HttpContext.Session.GetString("Username");
+//        }
+//    }
+//}
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -5,16 +20,17 @@ namespace CipherNotes.Pages
 {
     public class IndexModel : PageModel
     {
-        private readonly ILogger<IndexModel> _logger;
+        public string Username { get; set; }
 
-        public IndexModel(ILogger<IndexModel> logger)
+        public IActionResult OnGet()
         {
-            _logger = logger;
-        }
+            Username = HttpContext.Session.GetString("Username");
 
-        public void OnGet()
-        {
+            // Optional: redirect to login if not logged in
+            // if (string.IsNullOrEmpty(Username))
+            //     return RedirectToPage("/Login");
 
+            return Page();
         }
     }
 }

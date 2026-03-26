@@ -22,7 +22,7 @@ namespace CipherNotes.Services
 
             var user = new User
             {
-                Name = username,
+                Username = username,
                 PasswordHash = PasswordHelper.HashPassword(password),
                 Role = "User"
             };

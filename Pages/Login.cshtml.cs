@@ -24,17 +24,18 @@ namespace CipherNotes.Pages
         public async Task<IActionResult> OnPostAsync()
         {
             var user = await _auth.LoginAsync(Username, Password);
-
             if (user == null)
             {
                 Message = "Invalid credentials";
                 return Page();
             }
 
-            HttpContext.Session.SetString("UserId", user.Id.ToString());
+            // set session
+            HttpContext.Session.SetString("Username", user.Username);
             HttpContext.Session.SetString("Role", user.Role);
+            HttpContext.Session.SetInt32("UserId", user.Id);
 
-            return RedirectToPage("Index");
+            return RedirectToPage("/Index"); // home page after login
         }
     }
 }

@@ -31,7 +31,11 @@ namespace CipherNotes.Pages
                 return Page();
             }
 
-            return RedirectToPage("Login");
+            Message = "User registered successfully!";
+            Username = "";
+            Password = "";
+
+            return Page(); // show success message
         }
     }
 }

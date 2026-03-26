@@ -1,0 +1,137 @@
+﻿@page "/view-notes"
+@model CipherNotes.Pages.ViewNotesModel
+@{
+    Layout = "_Layout";
+}
+
+<style>
+    body {
+        background-color: #f5f7fb;
+    }
+
+    #notesContainer {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+
+    .note-card {
+        background: #fff;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .edit-title, .edit-content {
+        display: none;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <!-- ✅ ANTIFORGERY TOKEN -->
+    <form method="post">
+        @Html.AntiForgeryToken()
+    </form>
+
+    <h3>📝 My Notes</h3>
+
+    <div id="notesContainer">
+        @foreach (var note in Model.NotesList)
+        {
+            <div class="note-card" data-id="@note.Id">
+
+                <div class="note-title">@note.Title</div>
+                <div class="note-content">@note.DecryptedContent</div>
+
+                <input class="edit-title form-control mb-2" />
+                <textarea class="edit-content form-control mb-2"></textarea>
+
+                <button class="edit-btn btn btn-primary btn-sm">Edit</button>
+                <button class="update-btn btn btn-success btn-sm" style="display:none;">Update</button>
+                <button class="cancel-btn btn btn-secondary btn-sm" style="display:none;">Cancel</button>
+                <button class="delete-btn btn btn-danger btn-sm">Delete</button>
+
+            </div>
+        }
+    </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    $(function () {
+
+        var token = $('input[name="__RequestVerificationToken"]').val();
+
+        // EDIT
+        $('#notesContainer').on('click', '.edit-btn', function () {
+            var c = $(this).closest('.note-card');
+
+            c.find('.edit-title').val(c.find('.note-title').text());
+            c.find('.edit-content').val(c.find('.note-content').text());
+
+            c.find('.edit-title, .edit-content').show();
+            c.find('.note-title, .note-content').hide();
+
+            c.find('.update-btn, .cancel-btn').show();
+            c.find('.edit-btn').hide();
+        });
+
+        // CANCEL
+        $('#notesContainer').on('click', '.cancel-btn', function () {
+            var c = $(this).closest('.note-card');
+
+            c.find('.edit-title, .edit-content').hide();
+            c.find('.note-title, .note-content').show();
+
+            c.find('.update-btn, .cancel-btn').hide();
+            c.find('.edit-btn').show();
+        });
+
+        // UPDATE
+        $('#notesContainer').on('click', '.update-btn', function () {
+            var c = $(this).closest('.note-card');
+
+            var id = c.data('id');
+            var title = c.find('.edit-title').val();
+            var content = c.find('.edit-content').val();
+
+            $.ajax({
+                url: '/view-notes?handler=Update',
+                type: 'POST',
+                headers: { 'RequestVerificationToken': token },
+                data: { id: id, title: title, content: content },
+                success: function () {
+                    location.reload();
+                },
+                error: function () {
+                    alert("Update failed");
+                }
+            });
+        });
+
+        // DELETE
+        $('#notesContainer').on('click', '.delete-btn', function () {
+            if (!confirm("Are you sure?")) return;
+
+            var c = $(this).closest('.note-card');
+            var id = c.data('id');
+
+            $.ajax({
+                url: '/view-notes?handler=Delete',
+                type: 'POST',
+                headers: { 'RequestVerificationToken': token },
+                data: { id: id },
+                success: function () {
+                    c.remove();
+                },
+                error: function () {
+                    alert("Delete failed");
+                }
+            });
+        });
+
+    });
+</script>

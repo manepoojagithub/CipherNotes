@@ -14,13 +14,13 @@ namespace CipherNotes.Data
 
         public async Task CreateUserAsync(User user)//new user create
         {
-            using var conn = _db.GetConnection();//Ddabase connected
+            using var conn = _db.GetConnection();//Database connected
             await conn.OpenAsync();
 
             var query = "INSERT INTO Users (Username, PasswordHash, Role) VALUES (@Username, @PasswordHash, @Role)";
 
             using var cmd = new SqlCommand(query, conn);
-            cmd.Parameters.AddWithValue("@Username", user.Name);
+            cmd.Parameters.AddWithValue("@Username", user.Username);
             cmd.Parameters.AddWithValue("@PasswordHash", user.PasswordHash);
             cmd.Parameters.AddWithValue("@Role", user.Role);
 
@@ -44,7 +44,7 @@ namespace CipherNotes.Data
                 return new User
                 {
                     Id = (int)reader["Id"],
-                    Name = reader["Username"].ToString(),
+                    Username = reader["Username"].ToString(),
                     PasswordHash = reader["PasswordHash"].ToString(),
                     Role = reader["Role"].ToString()
                 };
